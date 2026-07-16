@@ -1,10 +1,11 @@
 import { useEffect, useState, useCallback } from 'react';
-import { Plus, Search, Pencil, Trash2 } from 'lucide-react';
+import { Plus, Search, Pencil, Trash2, QrCode } from 'lucide-react';
 import api from '../utils/api';
 import Badge from '../components/ui/Badge';
 import Modal from '../components/ui/Modal';
 import Table from '../components/ui/Table';
 import ConfirmDialog from '../components/ui/ConfirmDialog';
+import QRCodeModal from '../components/QRCodeModal';
 import { toast } from '../components/ui/Toast';
 import { formatCurrency, formatDate, daysUntil } from '../utils/format';
 
@@ -33,6 +34,7 @@ export default function Assets() {
   const [form, setForm] = useState(emptyForm);
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
+  const [qrAsset, setQrAsset] = useState(null);
 
   const fetchAssets = useCallback(async () => {
     setLoading(true);
@@ -167,6 +169,9 @@ export default function Assets() {
                 <td className="table-td">{warrantyCell(a.warranty_expiry)}</td>
                 <td className="table-td">
                   <div className="flex items-center gap-2">
+                    <button onClick={() => setQrAsset(a)} className="p-1.5 rounded-lg hover:bg-green-50 text-green-600" title="View QR Code">
+                      <QrCode className="w-4 h-4" />
+                    </button>
                     <button onClick={() => openEdit(a)} className="p-1.5 rounded-lg hover:bg-blue-50 text-blue-600" title="Edit">
                       <Pencil className="w-4 h-4" />
                     </button>
@@ -265,6 +270,8 @@ export default function Assets() {
         title="Delete Asset"
         message={`Are you sure you want to delete "${deleteTarget?.name}"? This action cannot be undone.`}
       />
+
+      {qrAsset && <QRCodeModal asset={qrAsset} onClose={() => setQrAsset(null)} />}
     </div>
   );
 }
