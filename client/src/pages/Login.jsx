@@ -3,40 +3,16 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
   Activity, Eye, EyeOff, Package, Wrench, Building2,
-  ArrowLeftRight, BarChart3, QrCode, Download
+  ArrowLeftRight, BarChart3, QrCode, X
 } from 'lucide-react';
 
 const features = [
-  {
-    icon: Package,
-    title: 'Asset Management',
-    desc: 'Track and manage all hospital medical equipment and assets with detailed information and status updates.',
-  },
-  {
-    icon: Wrench,
-    title: 'Maintenance Records',
-    desc: 'Schedule, monitor, and document preventive and corrective maintenance for all equipment.',
-  },
-  {
-    icon: Building2,
-    title: 'Department Management',
-    desc: 'Organize assets by departments with head contact information and asset distribution tracking.',
-  },
-  {
-    icon: ArrowLeftRight,
-    title: 'Asset Allocation',
-    desc: 'Allocate available assets to departments and track allocation history and returns.',
-  },
-  {
-    icon: BarChart3,
-    title: 'Analytics & Reports',
-    desc: 'Generate comprehensive reports with visual dashboards showing asset status, warranty alerts, and maintenance trends.',
-  },
-  {
-    icon: QrCode,
-    title: 'QR Code Tracking',
-    desc: 'Generate and download QR codes for easy asset identification and tracking.',
-  },
+  { icon: Package, title: 'Asset Tracking' },
+  { icon: Wrench, title: 'Maintenance' },
+  { icon: Building2, title: 'Departments' },
+  { icon: ArrowLeftRight, title: 'Allocations' },
+  { icon: BarChart3, title: 'Analytics' },
+  { icon: QrCode, title: 'QR Codes' },
 ];
 
 export default function Login() {
@@ -44,6 +20,7 @@ export default function Login() {
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showFormModal, setShowFormModal] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
 
@@ -62,133 +39,180 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      {/* Hero / Info Section */}
-      <div className="bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto">
-          {/* Logo + headline */}
-          <div className="text-center mb-12 sm:mb-16">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-              <Activity className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+      {/* Header */}
+      <header className="bg-white border-b border-slate-100 sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 bg-blue-600 rounded-lg flex items-center justify-center">
+              <Activity className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4">MedTrack</h1>
-            <p className="text-base sm:text-lg text-blue-200 mb-6">Hospital Inventory & Asset Management System</p>
-            <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-              Streamline your hospital's medical equipment management with real-time tracking, maintenance scheduling, and comprehensive analytics.
-            </p>
+            <h1 className="text-lg sm:text-xl font-bold text-slate-800">MedTrack</h1>
           </div>
+          <button
+            onClick={() => setShowFormModal(true)}
+            className="px-4 py-2 bg-blue-600 text-white text-sm sm:text-base font-medium rounded-lg hover:bg-blue-700 transition-colors"
+          >
+            Sign In
+          </button>
+        </div>
+      </header>
 
-          {/* Problem + Solution */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-12 sm:mb-16">
-            <div className="bg-white/10 backdrop-blur rounded-xl p-6 sm:p-8 border border-white/20">
-              <h3 className="text-lg sm:text-xl font-semibold mb-3 sm:mb-4">The Problem</h3>
-              <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-                Hospitals struggle with tracking medical equipment across departments, managing maintenance schedules, monitoring warranty expiries, and generating accurate asset reports. Manual processes lead to lost equipment, missed maintenance, and inefficient resource allocation.
+      {/* Main Content */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        {/* Headline */}
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 mb-3 sm:mb-4">
+            Hospital Inventory & Asset Management
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
+            Centralized platform to track medical equipment, manage maintenance, monitor warranties, and access real-time analytics.
+          </p>
+        </div>
+
+        {/* Info + Features Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 mb-12 sm:mb-16">
+          {/* Left: Problem & Solution (concise) */}
+          <div className="space-y-6">
+            <div className="bg-white rounded-xl p-6 sm:p-7 border border-slate-200 shadow-sm">
+              <h3 className="font-semibold text-slate-900 text-base sm:text-lg mb-2">The Challenge</h3>
+              <p className="text-sm text-slate-600">
+                Hospitals struggle with tracking dispersed medical equipment, managing maintenance schedules, monitoring warranty expiries, and generating accurate asset reports.
               </p>
             </div>
-            <div className="bg-blue-500/20 backdrop-blur rounded-xl p-6 sm:p-8 border border-blue-400/30">
-              <h3 className="text-lg sm:text-xl font-semibold mb-3 sm:mb-4">The Solution</h3>
-              <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-                MedTrack provides a centralized platform to manage all medical assets. Track equipment status in real-time, automate maintenance scheduling, receive warranty alerts, allocate assets efficiently, and access detailed analytics—all from a single, intuitive dashboard.
+            <div className="bg-blue-50 rounded-xl p-6 sm:p-7 border border-blue-100 shadow-sm">
+              <h3 className="font-semibold text-slate-900 text-base sm:text-lg mb-2">The Solution</h3>
+              <p className="text-sm text-slate-600">
+                MedTrack streamlines asset management with real-time tracking, automated maintenance alerts, warranty monitoring, smart allocation, and actionable analytics—all in one intuitive dashboard.
               </p>
             </div>
           </div>
 
-          {/* Features Grid */}
+          {/* Right: Quick Features */}
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-12">Key Features</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <h3 className="font-semibold text-slate-900 text-base sm:text-lg mb-4 sm:mb-6">Key Features</h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {features.map((feature) => {
                 const Icon = feature.icon;
                 return (
                   <div
                     key={feature.title}
-                    className="bg-white/10 backdrop-blur rounded-lg p-5 sm:p-6 border border-white/20 hover:bg-white/15 transition-colors"
+                    className="bg-white rounded-lg p-4 border border-slate-200 hover:shadow-md transition-shadow text-center"
                   >
-                    <div className="flex items-start gap-3 sm:gap-4">
-                      <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-500 rounded-lg flex items-center justify-center shrink-0">
-                        <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                      </div>
-                      <div className="min-w-0">
-                        <h3 className="font-semibold text-sm sm:text-base mb-1 sm:mb-2">{feature.title}</h3>
-                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{feature.desc}</p>
-                      </div>
+                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+                      <Icon className="w-4 h-4 text-blue-600" />
                     </div>
+                    <p className="text-xs sm:text-sm font-medium text-slate-800">{feature.title}</p>
                   </div>
                 );
               })}
             </div>
+            <p className="text-xs sm:text-sm text-slate-500 mt-6 italic">
+              A Final Year Project showcasing modern hospital asset management practices.
+            </p>
           </div>
         </div>
-      </div>
+      </main>
 
-      {/* Login Form Section */}
-      <div className="px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-        <div className="max-w-md mx-auto">
-          <div className="bg-white rounded-2xl shadow-xl p-6 sm:p-8 border border-slate-100">
-            <h2 className="text-xl sm:text-2xl font-semibold text-slate-800 mb-6 sm:mb-8 text-center">Sign in to your account</h2>
-
-            {error && (
-              <div className="bg-red-50 text-red-600 text-sm px-4 py-3 rounded-lg mb-4 border border-red-200">
-                {error}
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-              <div>
-                <label className="label">Email Address</label>
-                <input
-                  type="email"
-                  className="input"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  required
-                />
-              </div>
-              <div>
-                <label className="label">Password</label>
-                <div className="relative">
-                  <input
-                    type={showPass ? 'text' : 'password'}
-                    className="input pr-10"
-                    value={form.password}
-                    onChange={(e) => setForm({ ...form, password: e.target.value })}
-                    required
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPass(!showPass)}
-                    className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600"
-                  >
-                    {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-blue-600 text-white py-2.5 sm:py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors disabled:opacity-60"
-              >
-                {loading ? 'Signing in...' : 'Sign In'}
-              </button>
-            </form>
-
-            {/* Demo Credentials */}
-            <div className="mt-6 sm:mt-8 p-4 sm:p-5 bg-slate-50 rounded-lg border border-slate-200">
-              <p className="text-xs font-semibold text-slate-600 mb-2 flex items-center gap-1.5">
-                <Download className="w-3.5 h-3.5" /> Demo Credentials
-              </p>
-              <p className="text-xs text-slate-600 mb-1">Email: <span className="font-medium">admin@hospital.com</span></p>
-              <p className="text-xs text-slate-600">Password: <span className="font-medium">admin123</span></p>
-            </div>
+      {/* Sign In Modal (for both mobile trigger + always visible on desktop via media query) */}
+      {showFormModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 lg:hidden">
+          <div className="absolute inset-0 bg-black/50" onClick={() => setShowFormModal(false)} />
+          <div className="relative bg-white rounded-2xl shadow-xl p-6 sm:p-8 w-full max-w-sm">
+            <button
+              onClick={() => setShowFormModal(false)}
+              className="absolute top-4 right-4 p-1 text-slate-400 hover:text-slate-600"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <SignInForm
+              form={form}
+              setForm={setForm}
+              showPass={showPass}
+              setShowPass={setShowPass}
+              error={error}
+              loading={loading}
+              handleSubmit={handleSubmit}
+            />
           </div>
-
-          {/* Footer note */}
-          <p className="text-center text-xs sm:text-sm text-slate-500 mt-6 sm:mt-8">
-            A Final Year Project demonstrating modern hospital asset management.
-          </p>
         </div>
+      )}
+
+      {/* Sign In Form — always visible on desktop (lg+) */}
+      <div className="hidden lg:block fixed bottom-0 right-0 top-16 w-96 bg-white border-l border-slate-200 overflow-y-auto p-8 shadow-lg">
+        <SignInForm
+          form={form}
+          setForm={setForm}
+          showPass={showPass}
+          setShowPass={setShowPass}
+          error={error}
+          loading={loading}
+          handleSubmit={handleSubmit}
+        />
       </div>
     </div>
+  );
+}
+
+function SignInForm({ form, setForm, showPass, setShowPass, error, loading, handleSubmit }) {
+  return (
+    <>
+      <h2 className="text-lg sm:text-xl font-semibold text-slate-800 mb-6">Sign in to your account</h2>
+
+      {error && (
+        <div className="bg-red-50 text-red-600 text-xs sm:text-sm px-3 sm:px-4 py-2 sm:py-3 rounded-lg mb-4 border border-red-200">
+          {error}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label className="label">Email Address</label>
+          <input
+            type="email"
+            className="input text-sm"
+            value={form.email}
+            onChange={(e) => setForm({ ...form, email: e.target.value })}
+            required
+          />
+        </div>
+        <div>
+          <label className="label">Password</label>
+          <div className="relative">
+            <input
+              type={showPass ? 'text' : 'password'}
+              className="input text-sm pr-10"
+              value={form.password}
+              onChange={(e) => setForm({ ...form, password: e.target.value })}
+              required
+            />
+            <button
+              type="button"
+              onClick={() => setShowPass(!showPass)}
+              className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600"
+            >
+              {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            </button>
+          </div>
+        </div>
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full bg-blue-600 text-white py-2.5 text-sm sm:text-base rounded-lg font-medium hover:bg-blue-700 transition-colors disabled:opacity-60"
+        >
+          {loading ? 'Signing in...' : 'Sign In'}
+        </button>
+      </form>
+
+      <div className="mt-5 p-3 sm:p-4 bg-slate-50 rounded-lg border border-slate-200">
+        <p className="text-[11px] sm:text-xs font-semibold text-slate-600 mb-2">Demo Credentials</p>
+        <p className="text-[11px] sm:text-xs text-slate-600 mb-1">
+          Email: <span className="font-medium">admin@hospital.com</span>
+        </p>
+        <p className="text-[11px] sm:text-xs text-slate-600">
+          Password: <span className="font-medium">admin123</span>
+        </p>
+      </div>
+    </>
   );
 }
