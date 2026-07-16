@@ -128,25 +128,25 @@ export default function Maintenance() {
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         <StatCard title="Total" value={totalCount} icon={Wrench} color="blue" />
         <StatCard title="Pending" value={countByStatus('pending')} icon={Clock} color="amber" />
-        <StatCard title="In Progress" value={countByStatus('in_progress')} icon={Loader} color="purple" />
+        <StatCard title="In Progress" value={countByStatus('in_progress')} icon={Loader} color="teal" />
         <StatCard title="Completed" value={countByStatus('completed')} icon={CheckCircle} color="green" />
         <StatCard title="Total Cost" value={formatCurrency(stats?.totalCost)} icon={IndianRupee} color="green" />
       </div>
 
       {/* Filter tabs */}
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <div className="flex gap-1 bg-white rounded-lg border border-slate-100 p-1">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="flex gap-1 bg-white rounded-lg border border-slate-100 p-1 overflow-x-auto">
           {STATUS_TABS.map((t) => (
             <button
               key={t.key}
               onClick={() => setStatusFilter(t.key)}
-              className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${statusFilter === t.key ? 'bg-blue-600 text-white' : 'text-slate-600 hover:bg-slate-50'}`}
+              className={`px-3 sm:px-4 py-1.5 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${statusFilter === t.key ? 'bg-blue-600 text-white' : 'text-slate-600 hover:bg-slate-50'}`}
             >
               {t.label}
             </button>
           ))}
         </div>
-        <button className="btn-primary" onClick={openAdd}><Plus className="w-4 h-4" /> Add Record</button>
+        <button className="btn-primary justify-center" onClick={openAdd}><Plus className="w-4 h-4" /> Add Record</button>
       </div>
 
       {/* Table */}

@@ -14,7 +14,7 @@ const countByStatus = (byStatus, status) =>
   parseInt(byStatus?.find((s) => s.status === status)?.count || 0);
 
 function SkeletonCard() {
-  return <div className="card animate-pulse h-28 bg-white" />;
+  return <div className="bg-white rounded-xl shadow-sm border border-slate-100 animate-pulse h-20 sm:h-28" />;
 }
 
 export default function Dashboard() {
@@ -49,7 +49,7 @@ export default function Dashboard() {
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
           {Array.from({ length: 5 }).map((_, i) => <SkeletonCard key={i} />)}
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
@@ -72,39 +72,42 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      {/* Stat cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <StatCard title="Total Assets" value={total} icon={Package} color="blue" />
-        <StatCard title="In Use" value={inUse} icon={Activity} color="purple" />
-        <StatCard title="Available" value={available} icon={CheckCircle} color="green" />
-        <StatCard title="Under Maintenance" value={underMaint} icon={Wrench} color="amber" />
-        <StatCard title="Total Value" value={formatCurrency(assetStats?.totalValue)} icon={IndianRupee} color="green" />
+      {/* Stat cards — each links to the relevant section */}
+      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
+        <StatCard title="Total Assets" value={total} icon={Package} color="blue" to="/assets" />
+        <StatCard title="In Use" value={inUse} icon={Activity} color="teal" to="/allocations" />
+        <StatCard title="Available" value={available} icon={CheckCircle} color="green" to="/assets" />
+        <StatCard title="Under Maintenance" value={underMaint} icon={Wrench} color="amber" to="/maintenance" />
+        <StatCard title="Total Value" value={formatCurrency(assetStats?.totalValue)} icon={IndianRupee} color="green" to="/reports" />
+        <StatCard title="Warranty Alerts" value={warrantyAlerts.length} icon={AlertTriangle} color="red" to="/reports" />
       </div>
 
-      {/* Charts row */}
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-        <div className="card lg:col-span-2">
-          <h3 className="text-sm font-semibold text-slate-800 mb-4">Equipment Status</h3>
-          <div className="h-64 flex items-center justify-center">
-            <EquipmentStatusChart data={assetStats?.byStatus} />
-          </div>
+      {/* 1. Maintenance Trend */}
+      <div className="card">
+        <h3 className="text-sm font-semibold text-slate-800 mb-4">Maintenance Trend</h3>
+        <div className="h-64">
+          <MaintenanceTrendChart />
         </div>
+      </div>
+
+      {/* 2. Assets by Department  +  3. Equipment Status */}
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
         <div className="card lg:col-span-3">
           <h3 className="text-sm font-semibold text-slate-800 mb-4">Assets by Department</h3>
           <div className="h-64">
             <DepartmentDistributionChart data={assetStats?.byDepartment} />
           </div>
         </div>
-      </div>
-
-      {/* Trend + recent maintenance */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="card">
-          <h3 className="text-sm font-semibold text-slate-800 mb-4">Maintenance Trend</h3>
-          <div className="h-64">
-            <MaintenanceTrendChart />
+        <div className="card lg:col-span-2">
+          <h3 className="text-sm font-semibold text-slate-800 mb-4">Equipment Status</h3>
+          <div className="h-64 flex items-center justify-center">
+            <EquipmentStatusChart data={assetStats?.byStatus} />
           </div>
         </div>
+      </div>
+
+      {/* Recent maintenance */}
+      <div className="grid grid-cols-1 gap-6">
         <div className="card">
           <h3 className="text-sm font-semibold text-slate-800 mb-4">Recent Maintenance</h3>
           {recentMaint.length === 0 ? (

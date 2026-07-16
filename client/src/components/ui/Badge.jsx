@@ -12,7 +12,7 @@ const variants = {
   good: 'bg-green-100 text-green-700',
   fair: 'bg-amber-100 text-amber-700',
   poor: 'bg-red-100 text-red-700',
-  preventive: 'bg-purple-100 text-purple-700',
+  preventive: 'bg-teal-100 text-teal-700',
   corrective: 'bg-red-100 text-red-700',
   default: 'bg-slate-100 text-slate-600',
 };

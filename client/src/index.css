@@ -4,9 +4,20 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Force the light palette everywhere — prevents phone/browser "auto dark"
+   modes from inverting the intended theme. */
+:root {
+  color-scheme: light only;
+}
+
+html {
+  color-scheme: light only;
+}
+
 body {
   font-family: 'Inter', sans-serif;
   background-color: #f1f5f9;
+  color-scheme: light only;
 }
 
 ::-webkit-scrollbar { width: 6px; }

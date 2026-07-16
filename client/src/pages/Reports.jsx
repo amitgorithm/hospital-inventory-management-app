@@ -118,11 +118,11 @@ export default function Reports() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center print:hidden">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 print:hidden">
         <p className="text-sm text-slate-500">Analytics overview and printable summary</p>
         <div className="flex items-center gap-2">
-          <button className="btn-secondary" onClick={exportCSV}><Download className="w-4 h-4" /> Export CSV</button>
-          <button className="btn-secondary" onClick={() => window.print()}><Printer className="w-4 h-4" /> Print Report</button>
+          <button className="btn-secondary flex-1 sm:flex-none justify-center" onClick={exportCSV}><Download className="w-4 h-4" /> Export CSV</button>
+          <button className="btn-secondary flex-1 sm:flex-none justify-center" onClick={() => window.print()}><Printer className="w-4 h-4" /> Print Report</button>
         </div>
       </div>
 
@@ -130,7 +130,7 @@ export default function Reports() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard title="Total Assets" value={totalAssets} icon={Package} color="blue" />
         <StatCard title="Total Asset Value" value={formatCurrency(totalValue)} icon={IndianRupee} color="green" />
-        <StatCard title="Completed Maintenance" value={completedMaint} icon={Wrench} color="purple" />
+        <StatCard title="Completed Maintenance" value={completedMaint} icon={Wrench} color="teal" />
         <StatCard title="Maintenance Spend" value={formatCurrency(maintCost)} icon={IndianRupee} color="amber" />
       </div>
 
