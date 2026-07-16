@@ -58,8 +58,8 @@ export default function Login() {
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      {/* Main Content — on desktop, sidebar takes 384px on the right */}
+      <main className="px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 lg:pr-96">
         {/* Headline */}
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 mb-3 sm:mb-4">
