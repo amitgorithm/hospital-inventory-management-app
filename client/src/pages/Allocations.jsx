@@ -54,7 +54,7 @@ export default function Allocations() {
     setSaving(true);
     try {
       await api.post('/allocations', form);
-      toast.success('Asset allocated');
+      toast.success('Asset allocated successfully');
       setModalOpen(false);
       fetchAllocations();
       fetchRefs();
@@ -68,7 +68,7 @@ export default function Allocations() {
   const handleReturn = async (al) => {
     try {
       await api.put(`/allocations/${al.id}/return`, { return_date: todayStr() });
-      toast.success('Asset returned');
+      toast.success('Asset returned successfully');
       fetchAllocations();
       fetchRefs();
     } catch (err) {

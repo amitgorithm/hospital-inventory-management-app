@@ -43,10 +43,10 @@ export default function Departments() {
     try {
       if (editing) {
         await api.put(`/departments/${editing.id}`, form);
-        toast.success('Department updated');
+        toast.success('Department updated successfully');
       } else {
         await api.post('/departments', form);
-        toast.success('Department created');
+        toast.success('Department created successfully');
       }
       setModalOpen(false);
       fetchDepartments();
@@ -60,7 +60,7 @@ export default function Departments() {
   const confirmDelete = async () => {
     try {
       await api.delete(`/departments/${deleteTarget.id}`);
-      toast.success('Department deleted');
+      toast.success('Department deleted successfully');
       setDeleteTarget(null);
       fetchDepartments();
     } catch (err) {

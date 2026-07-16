@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Printer, Package, IndianRupee, Wrench, AlertTriangle } from 'lucide-react';
+import { Printer, Download, Package, IndianRupee, Wrench, AlertTriangle } from 'lucide-react';
 import { Doughnut } from 'react-chartjs-2';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import api from '../utils/api';
@@ -66,11 +66,64 @@ export default function Reports() {
     plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14, font: { size: 12 } } } },
   };
 
+  // Export the current report as a two-section CSV using only native browser APIs.
+  const exportCSV = () => {
+    if (!summary) {
+      console.warn('Report data not loaded yet — CSV export skipped.');
+      return;
+    }
+
+    // Wrap every field in double quotes (escaping any embedded quotes) so values
+    // containing commas open cleanly in Excel.
+    const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+
+    const pad = (n) => String(n).padStart(2, '0');
+    const now = new Date();
+    const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    const lines = [];
+
+    // Section 1 — Department Asset Summary
+    lines.push(['Department', 'Code', 'Asset Count', 'Total Value (INR)'].map(cell).join(','));
+    (summary.deptAssets || []).forEach((d) => {
+      // Plain number: no ₹ symbol, no thousands separators.
+      lines.push([d.name, d.code, d.count, Number(d.value || 0)].map(cell).join(','));
+    });
+
+    // Blank line separating the two sections
+    lines.push('');
+
+    // Section 2 — Warranty Alerts
+    lines.push(['Asset Name', 'Asset Tag', 'Warranty Expiry', 'Status'].map(cell).join(','));
+    (summary.warrantyAlert || []).forEach((a) => {
+      const expiryDate = a.warranty_expiry ? new Date(a.warranty_expiry) : null;
+      const expiryStr = expiryDate ? `${expiryDate.getFullYear()}-${pad(expiryDate.getMonth() + 1)}-${pad(expiryDate.getDate())}` : '';
+      const status = expiryDate && expiryDate < startOfToday ? 'Expired' : 'Expiring Soon';
+      lines.push([a.name, a.asset_tag, expiryStr, status].map(cell).join(','));
+    });
+
+    const csv = lines.join('\r\n');
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `medtrack-report-${stamp}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center print:hidden">
         <p className="text-sm text-slate-500">Analytics overview and printable summary</p>
-        <button className="btn-secondary" onClick={() => window.print()}><Printer className="w-4 h-4" /> Print Report</button>
+        <div className="flex items-center gap-2">
+          <button className="btn-secondary" onClick={exportCSV}><Download className="w-4 h-4" /> Export CSV</button>
+          <button className="btn-secondary" onClick={() => window.print()}><Printer className="w-4 h-4" /> Print Report</button>
+        </div>
       </div>
 
       {/* Summary cards */}
@@ -122,7 +175,7 @@ export default function Reports() {
                 <td className={`table-td ${expired ? 'text-red-600 font-medium' : 'text-amber-600 font-medium'}`}>{formatDate(a.warranty_expiry)}</td>
                 <td className="table-td">
                   <span className={`text-xs font-medium ${expired ? 'text-red-600' : 'text-amber-600'}`}>
-                    {expired ? 'Expired' : `Expires in ${days} days`}
+                    {expired ? 'Expired' : 'Expiring Soon'}
                   </span>
                 </td>
               </tr>

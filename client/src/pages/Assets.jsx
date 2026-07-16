@@ -81,10 +81,10 @@ export default function Assets() {
       const payload = { ...form, department_id: form.department_id || null };
       if (editing) {
         await api.put(`/assets/${editing.id}`, payload);
-        toast.success('Asset updated');
+        toast.success('Asset updated successfully');
       } else {
         await api.post('/assets', payload);
-        toast.success('Asset created');
+        toast.success('Asset added successfully');
       }
       setModalOpen(false);
       fetchAssets();
@@ -98,7 +98,7 @@ export default function Assets() {
   const confirmDelete = async () => {
     try {
       await api.delete(`/assets/${deleteTarget.id}`);
-      toast.success('Asset deleted');
+      toast.success('Asset deleted successfully');
       setDeleteTarget(null);
       fetchAssets();
     } catch (err) {

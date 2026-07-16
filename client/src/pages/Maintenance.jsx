@@ -97,10 +97,10 @@ export default function Maintenance() {
       const payload = { ...form, asset_id: form.asset_id || null };
       if (editing) {
         await api.put(`/maintenance/${editing.id}`, payload);
-        toast.success('Record updated');
+        toast.success('Maintenance record updated successfully');
       } else {
         await api.post('/maintenance', payload);
-        toast.success('Record created');
+        toast.success('Maintenance record added successfully');
       }
       setModalOpen(false);
       fetchRecords();
@@ -114,7 +114,7 @@ export default function Maintenance() {
   const confirmDelete = async () => {
     try {
       await api.delete(`/maintenance/${deleteTarget.id}`);
-      toast.success('Record deleted');
+      toast.success('Maintenance record deleted successfully');
       setDeleteTarget(null);
       fetchRecords();
     } catch (err) {
